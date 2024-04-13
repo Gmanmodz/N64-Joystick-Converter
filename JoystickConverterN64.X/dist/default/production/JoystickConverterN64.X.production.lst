@@ -1,7 +1,7 @@
 
 
 Microchip MPLAB XC8 Assembler V2.45 build 20230818022343 
-                                                                                               Sun Mar 10 10:49:18 2024
+                                                                                               Tue Apr 09 23:34:07 2024
 
 Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1 
      1                           	processor	16F15324
@@ -1306,7 +1306,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1292 ;;
   1293 ;; *************** function _main *****************
   1294 ;; Defined at:
-  1295 ;;		line 126 in file "main.c"
+  1295 ;;		line 131 in file "main.c"
   1296 ;; Parameters:    Size  Location     Type
   1297 ;;		None
   1298 ;; Auto vars:     Size  Location     Type
@@ -1350,41 +1350,41 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1336                           ; Regs used in _main: [wreg+fsr1l+fsr1h+status,2+status,0+pclath+cstack]
   1337                           
   1338                           
-  1339                           ;main.c: 128:  PIC_SETUP();
+  1339                           ;main.c: 133:  PIC_SETUP();
   1340     0700  3184  247D  3187   	fcall	_PIC_SETUP
   1341                           
-  1342                           ;main.c: 130:     joystick_calibration();
+  1342                           ;main.c: 135:     joystick_calibration();
   1343     0703  3186  266C  3187   	fcall	_joystick_calibration
   1344     0706                     l1160:
   1345                           
-  1346                           ;main.c: 133:     SX_MIN = eepromRead(0x00);
+  1346                           ;main.c: 138:     SX_MIN = eepromRead(0x00);
   1347     0706  3000               	movlw	0
   1348     0707  3184  2465  3187   	fcall	_eepromRead
   1349     070A  0140               	movlb	0	; select bank0
   1350     070B  00C7               	movwf	_SX_MIN
   1351     070C                     l1162:
   1352                           
-  1353                           ;main.c: 134:     SX_MAX = eepromRead(0x01);
+  1353                           ;main.c: 139:     SX_MAX = eepromRead(0x01);
   1354     070C  3001               	movlw	1
   1355     070D  3184  2465  3187   	fcall	_eepromRead
   1356     0710  0140               	movlb	0	; select bank0
   1357     0711  00C6               	movwf	_SX_MAX
   1358     0712                     l1164:
   1359                           
-  1360                           ;main.c: 135:     SY_MIN = eepromRead(0x02);
+  1360                           ;main.c: 140:     SY_MIN = eepromRead(0x02);
   1361     0712  3002               	movlw	2
   1362     0713  3184  2465  3187   	fcall	_eepromRead
   1363     0716  0140               	movlb	0	; select bank0
   1364     0717  00C9               	movwf	_SY_MIN
   1365     0718                     l1166:
   1366                           
-  1367                           ;main.c: 136:     SY_MAX = eepromRead(0x03);
+  1367                           ;main.c: 141:     SY_MAX = eepromRead(0x03);
   1368     0718  3003               	movlw	3
   1369     0719  3184  2465  3187   	fcall	_eepromRead
   1370     071C  0140               	movlb	0	; select bank0
   1371     071D  00C8               	movwf	_SY_MAX
   1372                           
-  1373                           ;main.c: 139:     y = get_y(y);
+  1373                           ;main.c: 144:     y = get_y(y);
   1374     071E  084B               	movf	_y+1,w
   1375     071F  00AF               	movwf	get_y@y+1
   1376     0720  084A               	movf	_y,w
@@ -1396,7 +1396,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1382     0728  082E               	movf	?_get_y,w
   1383     0729  00CA               	movwf	_y
   1384                           
-  1385                           ;main.c: 140:     x = get_x(x);
+  1385                           ;main.c: 145:     x = get_x(x);
   1386     072A  087D               	movf	_x+1,w
   1387     072B  00AF               	movwf	get_x@x+1
   1388     072C  087C               	movf	_x,w
@@ -1409,14 +1409,14 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1395     0735  00FC               	movwf	_x
   1396     0736                     l1168:
   1397                           
-  1398                           ;main.c: 142:     int16_t x_prev = x;
+  1398                           ;main.c: 147:     int16_t x_prev = x;
   1399     0736  087D               	movf	_x+1,w
   1400     0737  00B5               	movwf	main@x_prev+1
   1401     0738  087C               	movf	_x,w
   1402     0739  00B4               	movwf	main@x_prev
   1403     073A                     l1170:
   1404                           
-  1405                           ;main.c: 143:     int16_t y_prev = y;
+  1405                           ;main.c: 148:     int16_t y_prev = y;
   1406     073A  084B               	movf	_y+1,w
   1407     073B  00B7               	movwf	main@y_prev+1
   1408     073C  084A               	movf	_y,w
@@ -1425,34 +1425,34 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1411     073E                     l1174:
   1412     073E                     l1176:
   1413                           
-  1414                           ;main.c: 150:  uint8_t x_out = 0;
+  1414                           ;main.c: 155:  uint8_t x_out = 0;
   1415     073E  01BC               	clrf	main@x_out
   1416     073F                     l1178:
   1417                           
-  1418                           ;main.c: 151:  uint8_t y_out = 0;
+  1418                           ;main.c: 156:  uint8_t y_out = 0;
   1419     073F  01BD               	clrf	main@y_out
   1420     0740                     l1180:
   1421                           
-  1422                           ;main.c: 153:     LATAbits.LATA5 = y_out;
+  1422                           ;main.c: 158:     LATAbits.LATA5 = y_out;
   1423     0740  1298               	bcf	24,5	;volatile
   1424     0741                     l1182:
   1425                           
-  1426                           ;main.c: 154:     LATCbits.LATC5 = y_out>>1;
+  1426                           ;main.c: 159:     LATCbits.LATC5 = y_out>>1;
   1427     0741  129A               	bcf	26,5	;volatile
   1428     0742                     l1184:
   1429                           
-  1430                           ;main.c: 155:     LATCbits.LATC2 = x_out;
+  1430                           ;main.c: 160:     LATCbits.LATC2 = x_out;
   1431     0742  111A               	bcf	26,2	;volatile
   1432     0743                     l1186:
   1433                           
-  1434                           ;main.c: 156:     LATCbits.LATC3 = x_out>>1;
+  1434                           ;main.c: 161:     LATCbits.LATC3 = x_out>>1;
   1435     0743  119A               	bcf	26,3	;volatile
   1436     0744                     l93:	
-  1437                           ;main.c: 158:  while(1) {
+  1437                           ;main.c: 163:  while(1) {
   1438                           
   1439     0744  0064               	clrwdt	;# 
   1440                           
-  1441                           ;main.c: 163:         y = (int16_t) get_y(y);
+  1441                           ;main.c: 168:         y = (int16_t) get_y(y);
   1442     0745  0140               	movlb	0	; select bank0
   1443     0746  084B               	movf	_y+1,w
   1444     0747  00AF               	movwf	get_y@y+1
@@ -1465,7 +1465,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1451     0750  082E               	movf	?_get_y,w
   1452     0751  00CA               	movwf	_y
   1453                           
-  1454                           ;main.c: 164:         x = (int16_t) get_x(x);
+  1454                           ;main.c: 169:         x = (int16_t) get_x(x);
   1455     0752  087D               	movf	_x+1,w
   1456     0753  00AF               	movwf	get_x@x+1
   1457     0754  087C               	movf	_x,w
@@ -1478,7 +1478,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1464     075D  00FC               	movwf	_x
   1465     075E                     l1188:
   1466                           
-  1467                           ;main.c: 166:   x_steps = (int16_t) x - x_prev;
+  1467                           ;main.c: 171:   x_steps = (int16_t) x - x_prev;
   1468     075E  0834               	movf	main@x_prev,w
   1469     075F  027C               	subwf	_x,w
   1470     0760  00B8               	movwf	main@x_steps
@@ -1487,7 +1487,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1473     0763  00B9               	movwf	main@x_steps+1
   1474     0764                     l1190:
   1475                           
-  1476                           ;main.c: 167:   y_steps = (int16_t) y - y_prev;
+  1476                           ;main.c: 172:   y_steps = (int16_t) y - y_prev;
   1477     0764  0836               	movf	main@y_prev,w
   1478     0765  024A               	subwf	_y,w
   1479     0766  00BA               	movwf	main@y_steps
@@ -1496,24 +1496,24 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1482     0769  00BB               	movwf	main@y_steps+1
   1483     076A                     l1192:
   1484                           
-  1485                           ;main.c: 169:   x_prev = x;
+  1485                           ;main.c: 174:   x_prev = x;
   1486     076A  087D               	movf	_x+1,w
   1487     076B  00B5               	movwf	main@x_prev+1
   1488     076C  087C               	movf	_x,w
   1489     076D  00B4               	movwf	main@x_prev
   1490     076E                     l1194:
   1491                           
-  1492                           ;main.c: 170:   y_prev = y;
+  1492                           ;main.c: 175:   y_prev = y;
   1493     076E  084B               	movf	_y+1,w
   1494     076F  00B7               	movwf	main@y_prev+1
   1495     0770  084A               	movf	_y,w
   1496     0771  00B6               	movwf	main@y_prev
   1497                           
-  1498                           ;main.c: 172:   while((x_steps != 0) || (y_steps != 0)) {
+  1498                           ;main.c: 177:   while((x_steps != 0) || (y_steps != 0)) {
   1499     0772  2FDE               	goto	l1228
   1500     0773                     l1196:
   1501                           
-  1502                           ;main.c: 174:    if(x_steps > 0) {
+  1502                           ;main.c: 179:    if(x_steps > 0) {
   1503     0773  0839               	movf	main@x_steps+1,w
   1504     0774  3A80               	xorlw	128
   1505     0775  00FB               	movwf	??_main
@@ -1532,7 +1532,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1518     0780                     u790:
   1519     0780                     l1198:
   1520                           
-  1521                           ;main.c: 175:     x_out = rotate_right[x_out];
+  1521                           ;main.c: 180:     x_out = rotate_right[x_out];
   1522     0780  0140               	movlb	0	; select bank0
   1523     0781  083C               	movf	main@x_out,w
   1524     0782  3E42               	addlw	(low (_rotate_right| 0))& (0+255)
@@ -1542,14 +1542,14 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1528     0786  00BC               	movwf	main@x_out
   1529     0787                     l1200:
   1530                           
-  1531                           ;main.c: 176:     x_steps--;
+  1531                           ;main.c: 181:     x_steps--;
   1532     0787  30FF               	movlw	255
   1533     0788  07B8               	addwf	main@x_steps,f
   1534     0789  30FF               	movlw	255
   1535     078A  3DB9               	addwfc	main@x_steps+1,f
   1536     078B                     l1202:
   1537                           
-  1538                           ;main.c: 178:    if(x_steps < 0) {
+  1538                           ;main.c: 183:    if(x_steps < 0) {
   1539     078B  0140               	movlb	0	; select bank0
   1540     078C  1FB9               	btfss	main@x_steps+1,7
   1541     078D  2F8F               	goto	u801
@@ -1559,7 +1559,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1545     0790                     u800:
   1546     0790                     l1204:
   1547                           
-  1548                           ;main.c: 179:     x_out = rotate_left[x_out];
+  1548                           ;main.c: 184:     x_out = rotate_left[x_out];
   1549     0790  083C               	movf	main@x_out,w
   1550     0791  3E3E               	addlw	(low (_rotate_left| 0))& (0+255)
   1551     0792  0086               	movwf	6
@@ -1568,14 +1568,14 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1554     0795  00BC               	movwf	main@x_out
   1555     0796                     l1206:
   1556                           
-  1557                           ;main.c: 180:     x_steps++;
+  1557                           ;main.c: 185:     x_steps++;
   1558     0796  3001               	movlw	1
   1559     0797  07B8               	addwf	main@x_steps,f
   1560     0798  3000               	movlw	0
   1561     0799  3DB9               	addwfc	main@x_steps+1,f
   1562     079A                     l1208:
   1563                           
-  1564                           ;main.c: 183:    if(y_steps > 0) {
+  1564                           ;main.c: 188:    if(y_steps > 0) {
   1565     079A  083B               	movf	main@y_steps+1,w
   1566     079B  3A80               	xorlw	128
   1567     079C  00FB               	movwf	??_main
@@ -1594,7 +1594,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1580     07A7                     u810:
   1581     07A7                     l1210:
   1582                           
-  1583                           ;main.c: 184:     y_out = rotate_right[y_out];
+  1583                           ;main.c: 189:     y_out = rotate_right[y_out];
   1584     07A7  0140               	movlb	0	; select bank0
   1585     07A8  083D               	movf	main@y_out,w
   1586     07A9  3E42               	addlw	(low (_rotate_right| 0))& (0+255)
@@ -1604,14 +1604,14 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1590     07AD  00BD               	movwf	main@y_out
   1591     07AE                     l1212:
   1592                           
-  1593                           ;main.c: 185:     y_steps--;
+  1593                           ;main.c: 190:     y_steps--;
   1594     07AE  30FF               	movlw	255
   1595     07AF  07BA               	addwf	main@y_steps,f
   1596     07B0  30FF               	movlw	255
   1597     07B1  3DBB               	addwfc	main@y_steps+1,f
   1598     07B2                     l1214:
   1599                           
-  1600                           ;main.c: 187:    if(y_steps < 0) {
+  1600                           ;main.c: 192:    if(y_steps < 0) {
   1601     07B2  0140               	movlb	0	; select bank0
   1602     07B3  1FBB               	btfss	main@y_steps+1,7
   1603     07B4  2FB6               	goto	u821
@@ -1621,7 +1621,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1607     07B7                     u820:
   1608     07B7                     l1216:
   1609                           
-  1610                           ;main.c: 188:     y_out = rotate_left[y_out];
+  1610                           ;main.c: 193:     y_out = rotate_left[y_out];
   1611     07B7  083D               	movf	main@y_out,w
   1612     07B8  3E3E               	addlw	(low (_rotate_left| 0))& (0+255)
   1613     07B9  0086               	movwf	6
@@ -1630,14 +1630,14 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1616     07BC  00BD               	movwf	main@y_out
   1617     07BD                     l1218:
   1618                           
-  1619                           ;main.c: 189:     y_steps++;
+  1619                           ;main.c: 194:     y_steps++;
   1620     07BD  3001               	movlw	1
   1621     07BE  07BA               	addwf	main@y_steps,f
   1622     07BF  3000               	movlw	0
   1623     07C0  3DBB               	addwfc	main@y_steps+1,f
   1624     07C1                     l1220:
   1625                           
-  1626                           ;main.c: 193:             LATAbits.LATA5 = y_out;
+  1626                           ;main.c: 198:             LATAbits.LATA5 = y_out;
   1627     07C1  0C3D               	rrf	main@y_out,w
   1628     07C2  1C03               	skipc
   1629     07C3  1298               	bcf	24,5	;volatile
@@ -1645,7 +1645,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1631     07C5  1698               	bsf	24,5	;volatile
   1632     07C6                     l1222:
   1633                           
-  1634                           ;main.c: 194:             LATCbits.LATC5 = y_out>>1;
+  1634                           ;main.c: 199:             LATCbits.LATC5 = y_out>>1;
   1635     07C6  363D               	lsrf	main@y_out,w
   1636     07C7  00FB               	movwf	??_main
   1637     07C8  0EFB               	swapf	??_main,f
@@ -1657,7 +1657,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1643     07CE  009A               	movwf	26	;volatile
   1644     07CF                     l1224:
   1645                           
-  1646                           ;main.c: 196:             LATCbits.LATC2 = x_out;
+  1646                           ;main.c: 201:             LATCbits.LATC2 = x_out;
   1647     07CF  0C3C               	rrf	main@x_out,w
   1648     07D0  1C03               	skipc
   1649     07D1  111A               	bcf	26,2	;volatile
@@ -1665,7 +1665,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1651     07D3  151A               	bsf	26,2	;volatile
   1652     07D4                     l1226:
   1653                           
-  1654                           ;main.c: 197:             LATCbits.LATC3 = x_out>>1;
+  1654                           ;main.c: 202:             LATCbits.LATC3 = x_out>>1;
   1655     07D4  363C               	lsrf	main@x_out,w
   1656     07D5  00FB               	movwf	??_main
   1657     07D6  0DFB               	rlf	??_main,f
@@ -1678,7 +1678,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1664     07DD  009A               	movwf	26	;volatile
   1665     07DE                     l1228:
   1666                           
-  1667                           ;main.c: 172:   while((x_steps != 0) || (y_steps != 0)) {
+  1667                           ;main.c: 177:   while((x_steps != 0) || (y_steps != 0)) {
   1668     07DE  0838               	movf	main@x_steps,w
   1669     07DF  0439               	iorwf	main@x_steps+1,w
   1670     07E0  1D03               	btfss	3,2
@@ -1704,7 +1704,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1690     066C                     __ptext1:	
   1691 ;; *************** function _joystick_calibration *****************
   1692 ;; Defined at:
-  1693 ;;		line 89 in file "main.c"
+  1693 ;;		line 94 in file "main.c"
   1694 ;; Parameters:    Size  Location     Type
   1695 ;;		None
   1696 ;; Auto vars:     Size  Location     Type
@@ -1741,7 +1741,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1727                           ; Regs used in _joystick_calibration: [wreg+status,2+status,0+pclath+cstack]
   1728                           
   1729                           
-  1730                           ;main.c: 92:     if(RC1 == 0 && RC0 == 0){
+  1730                           ;main.c: 97:     if(RC1 == 0 && RC0 == 0){
   1731     066C  0140               	movlb	0	; select bank0
   1732     066D  188E               	btfsc	14,1	;volatile
   1733     066E  2E70               	goto	u691
@@ -1760,10 +1760,10 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1746     0676                     l79:
   1747     0676  0064               	clrwdt	;# 
   1748     0677                     l78:	
-  1749                           ;main.c: 96:         }
+  1749                           ;main.c: 101:         }
   1750                           
   1751                           
-  1752                           ;main.c: 94:         while(RC1 == 0 || RC0 == 0) {
+  1752                           ;main.c: 99:         while(RC1 == 0 || RC0 == 0) {
   1753     0677  0140               	movlb	0	; select bank0
   1754     0678  1C8E               	btfss	14,1	;volatile
   1755     0679  2E7B               	goto	u711
@@ -1780,29 +1780,29 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1766     0680                     u720:
   1767     0680                     l1130:
   1768                           
-  1769                           ;main.c: 99:         SY_MIN = 125;
+  1769                           ;main.c: 104:         SY_MIN = 125;
   1770     0680  307D               	movlw	125
   1771     0681  00C9               	movwf	_SY_MIN
   1772                           
-  1773                           ;main.c: 100:         SY_MAX = 125;
+  1773                           ;main.c: 105:         SY_MAX = 125;
   1774     0682  307D               	movlw	125
   1775     0683  00C8               	movwf	_SY_MAX
   1776                           
-  1777                           ;main.c: 101:         SX_MIN = 125;
+  1777                           ;main.c: 106:         SX_MIN = 125;
   1778     0684  307D               	movlw	125
   1779     0685  00C7               	movwf	_SX_MIN
   1780                           
-  1781                           ;main.c: 102:         SX_MAX = 125;
+  1781                           ;main.c: 107:         SX_MAX = 125;
   1782     0686  307D               	movlw	125
   1783     0687  00C6               	movwf	_SX_MAX
   1784                           
-  1785                           ;main.c: 105:         while(RC1 == 1 || RC0 == 1) {
+  1785                           ;main.c: 110:         while(RC1 == 1 || RC0 == 1) {
   1786     0688  2EDB               	goto	l1144
   1787     0689                     l82:
   1788     0689  0064               	clrwdt	;# 
   1789     068A                     l1132:
   1790                           
-  1791                           ;main.c: 108:             y = readADC(0b010100);
+  1791                           ;main.c: 113:             y = readADC(0b010100);
   1792     068A  3014               	movlw	20
   1793     068B  3184  24D6  3186   	fcall	_readADC
   1794     068E  0871               	movf	?_readADC+1,w
@@ -1811,7 +1811,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1797     0691  0870               	movf	?_readADC,w
   1798     0692  00CA               	movwf	_y
   1799                           
-  1800                           ;main.c: 109:             x = readADC(0b000100);
+  1800                           ;main.c: 114:             x = readADC(0b000100);
   1801     0693  3004               	movlw	4
   1802     0694  3184  24D6  3186   	fcall	_readADC
   1803     0697  0871               	movf	?_readADC+1,w
@@ -1820,7 +1820,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1806     069A  00FC               	movwf	_x
   1807     069B                     l1134:
   1808                           
-  1809                           ;main.c: 112:             if(y > SY_MAX) SY_MAX = y;
+  1809                           ;main.c: 117:             if(y > SY_MAX) SY_MAX = y;
   1810     069B  0140               	movlb	0	; select bank0
   1811     069C  084B               	movf	_y+1,w
   1812     069D  3A80               	xorlw	128
@@ -1842,7 +1842,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1828     06A9  00C8               	movwf	_SY_MAX
   1829     06AA                     l83:
   1830                           
-  1831                           ;main.c: 113:             if(y < SY_MIN) SY_MIN = y;
+  1831                           ;main.c: 118:             if(y < SY_MIN) SY_MIN = y;
   1832     06AA  0140               	movlb	0	; select bank0
   1833     06AB  084B               	movf	_y+1,w
   1834     06AC  3A80               	xorlw	128
@@ -1866,7 +1866,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1852     06BA  00C9               	movwf	_SY_MIN
   1853     06BB                     l84:
   1854                           
-  1855                           ;main.c: 114:             if(x > SX_MAX) SX_MAX = x;
+  1855                           ;main.c: 119:             if(x > SX_MAX) SX_MAX = x;
   1856     06BB  087D               	movf	_x+1,w
   1857     06BC  3A80               	xorlw	128
   1858     06BD  3C80               	sublw	128
@@ -1888,7 +1888,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1874     06C9  00C6               	movwf	_SX_MAX
   1875     06CA                     l85:
   1876                           
-  1877                           ;main.c: 115:             if(x < SX_MIN) SX_MIN = x;
+  1877                           ;main.c: 120:             if(x < SX_MIN) SX_MIN = x;
   1878     06CA  087D               	movf	_x+1,w
   1879     06CB  3A80               	xorlw	128
   1880     06CC  00F5               	movwf	??_joystick_calibration
@@ -1912,7 +1912,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1898     06DA  00C7               	movwf	_SX_MIN
   1899     06DB                     l1144:
   1900                           
-  1901                           ;main.c: 105:         while(RC1 == 1 || RC0 == 1) {
+  1901                           ;main.c: 110:         while(RC1 == 1 || RC0 == 1) {
   1902     06DB  0140               	movlb	0	; select bank0
   1903     06DC  188E               	btfsc	14,1	;volatile
   1904     06DD  2EDF               	goto	u771
@@ -1929,27 +1929,27 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   1915     06E4                     u780:
   1916     06E4                     l1148:
   1917                           
-  1918                           ;main.c: 119:         eepromWrite(0x00, SX_MIN);
+  1918                           ;main.c: 124:         eepromWrite(0x00, SX_MIN);
   1919     06E4  0847               	movf	_SX_MIN,w
   1920     06E5  00F0               	movwf	eepromWrite@data
   1921     06E6  3000               	movlw	0
   1922     06E7  3184  24B7  3186   	fcall	_eepromWrite
   1923                           
-  1924                           ;main.c: 120:         eepromWrite(0x01, SX_MAX);
+  1924                           ;main.c: 125:         eepromWrite(0x01, SX_MAX);
   1925     06EA  0140               	movlb	0	; select bank0
   1926     06EB  0846               	movf	_SX_MAX,w
   1927     06EC  00F0               	movwf	eepromWrite@data
   1928     06ED  3001               	movlw	1
   1929     06EE  3184  24B7  3186   	fcall	_eepromWrite
   1930                           
-  1931                           ;main.c: 121:         eepromWrite(0x02, SY_MIN);
+  1931                           ;main.c: 126:         eepromWrite(0x02, SY_MIN);
   1932     06F1  0140               	movlb	0	; select bank0
   1933     06F2  0849               	movf	_SY_MIN,w
   1934     06F3  00F0               	movwf	eepromWrite@data
   1935     06F4  3002               	movlw	2
   1936     06F5  3184  24B7  3186   	fcall	_eepromWrite
   1937                           
-  1938                           ;main.c: 122:         eepromWrite(0x03, SY_MAX);
+  1938                           ;main.c: 127:         eepromWrite(0x03, SY_MAX);
   1939     06F8  0140               	movlb	0	; select bank0
   1940     06F9  0848               	movf	_SY_MAX,w
   1941     06FA  00F0               	movwf	eepromWrite@data
@@ -2129,7 +2129,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2115     05F5                     __ptext4:	
   2116 ;; *************** function _get_y *****************
   2117 ;; Defined at:
-  2118 ;;		line 69 in file "main.c"
+  2118 ;;		line 74 in file "main.c"
   2119 ;; Parameters:    Size  Location     Type
   2120 ;;  y               2   14[BANK0 ] short 
   2121 ;; Auto vars:     Size  Location     Type
@@ -2166,7 +2166,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2152                           ; Regs used in _get_y: [wreg+status,2+status,0+pclath+cstack]
   2153                           
   2154                           
-  2155                           ;main.c: 70:     y = readADC(0b010100);
+  2155                           ;main.c: 75:     y = readADC(0b010100);
   2156     05F5  3014               	movlw	20
   2157     05F6  3184  24D6  3185   	fcall	_readADC
   2158     05F9  0871               	movf	?_readADC+1,w
@@ -2176,7 +2176,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2162     05FD  00AE               	movwf	get_y@y
   2163     05FE                     l1080:
   2164                           
-  2165                           ;main.c: 72:     if(y < SY_MIN) y = SY_MIN;
+  2165                           ;main.c: 77:     if(y < SY_MIN) y = SY_MIN;
   2166     05FE  082F               	movf	get_y@y+1,w
   2167     05FF  3A80               	xorlw	128
   2168     0600  00B0               	movwf	??_get_y
@@ -2230,7 +2230,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2216     0627  00AF               	movwf	get_y@y+1
   2217     0628                     l1088:
   2218                           
-  2219                           ;main.c: 74:     y = Map(y, SY_MIN, SY_MAX, 37, 218);
+  2219                           ;main.c: 79:     y = Map(y, SY_MIN, SY_MAX, 42, 213);
   2220     0628  0140               	movlb	0	; select bank0
   2221     0629  082F               	movf	get_y@y+1,w
   2222     062A  00A5               	movwf	Map@x+1
@@ -2250,11 +2250,11 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2236     0638  00A8               	movwf	Map@inMax
   2237     0639  0833               	movf	??_get_y+3,w
   2238     063A  00A9               	movwf	Map@inMax+1
-  2239     063B  3025               	movlw	37
+  2239     063B  302A               	movlw	42
   2240     063C  00AA               	movwf	Map@outMin
   2241     063D  3000               	movlw	0
   2242     063E  00AB               	movwf	Map@outMin+1
-  2243     063F  30DA               	movlw	218
+  2243     063F  30D5               	movlw	213
   2244     0640  00AC               	movwf	Map@outMax
   2245     0641  3000               	movlw	0
   2246     0642  00AD               	movwf	Map@outMax+1
@@ -2266,7 +2266,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2252     064A  00AE               	movwf	get_y@y
   2253     064B                     l1090:
   2254                           
-  2255                           ;main.c: 75:     if( (y < (127 + 19)) && (y > (127 - 19)) ) y = 127;
+  2255                           ;main.c: 80:     if( (y < (127 + 19)) && (y > (127 - 19)) ) y = 127;
   2256     064B  082F               	movf	get_y@y+1,w
   2257     064C  3A80               	xorlw	128
   2258     064D  00B0               	movwf	??_get_y
@@ -2309,7 +2309,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2295     066A  00AF               	movwf	get_y@y+1
   2296     066B                     l1096:
   2297     066B                     l67:	
-  2298                           ;main.c: 76:     return y;
+  2298                           ;main.c: 81:     return y;
   2299                           
   2300     066B  0008               	return
   2301     066C                     __end_of_get_y:
@@ -2318,7 +2318,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2304     057E                     __ptext5:	
   2305 ;; *************** function _get_x *****************
   2306 ;; Defined at:
-  2307 ;;		line 79 in file "main.c"
+  2307 ;;		line 84 in file "main.c"
   2308 ;; Parameters:    Size  Location     Type
   2309 ;;  x               2   14[BANK0 ] short 
   2310 ;; Auto vars:     Size  Location     Type
@@ -2355,7 +2355,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2341                           ; Regs used in _get_x: [wreg+status,2+status,0+pclath+cstack]
   2342                           
   2343                           
-  2344                           ;main.c: 80:     x = readADC(0b000100);
+  2344                           ;main.c: 85:     x = readADC(0b000100);
   2345     057E  3004               	movlw	4
   2346     057F  3184  24D6  3185   	fcall	_readADC
   2347     0582  0871               	movf	?_readADC+1,w
@@ -2365,7 +2365,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2351     0586  00AE               	movwf	get_x@x
   2352     0587                     l1102:
   2353                           
-  2354                           ;main.c: 82:     if(x < SX_MIN) x = SX_MIN;
+  2354                           ;main.c: 87:     if(x < SX_MIN) x = SX_MIN;
   2355     0587  082F               	movf	get_x@x+1,w
   2356     0588  3A80               	xorlw	128
   2357     0589  00B0               	movwf	??_get_x
@@ -2419,7 +2419,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2405     05B0  00AF               	movwf	get_x@x+1
   2406     05B1                     l1110:
   2407                           
-  2408                           ;main.c: 84:     x = Map(x, SX_MIN, SX_MAX, 37, 218);
+  2408                           ;main.c: 89:     x = Map(x, SX_MIN, SX_MAX, 42, 213);
   2409     05B1  0140               	movlb	0	; select bank0
   2410     05B2  082F               	movf	get_x@x+1,w
   2411     05B3  00A5               	movwf	Map@x+1
@@ -2439,11 +2439,11 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2425     05C1  00A8               	movwf	Map@inMax
   2426     05C2  0833               	movf	??_get_x+3,w
   2427     05C3  00A9               	movwf	Map@inMax+1
-  2428     05C4  3025               	movlw	37
+  2428     05C4  302A               	movlw	42
   2429     05C5  00AA               	movwf	Map@outMin
   2430     05C6  3000               	movlw	0
   2431     05C7  00AB               	movwf	Map@outMin+1
-  2432     05C8  30DA               	movlw	218
+  2432     05C8  30D5               	movlw	213
   2433     05C9  00AC               	movwf	Map@outMax
   2434     05CA  3000               	movlw	0
   2435     05CB  00AD               	movwf	Map@outMax+1
@@ -2455,7 +2455,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2441     05D3  00AE               	movwf	get_x@x
   2442     05D4                     l1112:
   2443                           
-  2444                           ;main.c: 85:     if( (x < (127 + 19)) && (x > (127 - 19)) ) x = 127;
+  2444                           ;main.c: 90:     if( (x < (127 + 19)) && (x > (127 - 19)) ) x = 127;
   2445     05D4  082F               	movf	get_x@x+1,w
   2446     05D5  3A80               	xorlw	128
   2447     05D6  00B0               	movwf	??_get_x
@@ -2498,7 +2498,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2484     05F3  00AF               	movwf	get_x@x+1
   2485     05F4                     l1118:
   2486     05F4                     l74:	
-  2487                           ;main.c: 86:     return x;
+  2487                           ;main.c: 91:     return x;
   2488                           
   2489     05F4  0008               	return
   2490     05F5                     __end_of_get_x:
@@ -2607,7 +2607,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2593     04F9                     __ptext7:	
   2594 ;; *************** function _Map *****************
   2595 ;; Defined at:
-  2596 ;;		line 40 in file "main.c"
+  2596 ;;		line 45 in file "main.c"
   2597 ;; Parameters:    Size  Location     Type
   2598 ;;  x               2    4[BANK0 ] int 
   2599 ;;  inMin           2    6[BANK0 ] int 
@@ -2649,7 +2649,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   2635                           ; Regs used in _Map: [wreg+status,2+status,0+pclath+cstack]
   2636                           
   2637                           
-  2638                           ;main.c: 42:     return (((x - inMin) * (outMax - outMin)) / (inMax - inMin)) +outMin;
+  2638                           ;main.c: 47:     return (((x - inMin) * (outMax - outMin)) / (inMax - inMin)) +outMin;
   2639     04F9  0140               	movlb	0	; select bank0
   2640     04FA  0826               	movf	Map@inMin,w
   2641     04FB  0228               	subwf	Map@inMax,w
@@ -3022,7 +3022,7 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   3008     047D                     __ptext11:	
   3009 ;; *************** function _PIC_SETUP *****************
   3010 ;; Defined at:
-  3011 ;;		line 45 in file "main.c"
+  3011 ;;		line 50 in file "main.c"
   3012 ;; Parameters:    Size  Location     Type
   3013 ;;		None
   3014 ;; Auto vars:     Size  Location     Type
@@ -3057,75 +3057,75 @@ Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1
   3043                           ; Regs used in _PIC_SETUP: [wreg+status,2]
   3044                           
   3045                           
-  3046                           ;main.c: 47:     CPUDOZEbits.IDLEN = 0;
+  3046                           ;main.c: 52:     CPUDOZEbits.IDLEN = 0;
   3047     047D  0151               	movlb	17	; select bank17
   3048     047E  138C               	bcf	12,7	;volatile
   3049     047F                     l1052:
   3050                           
-  3051                           ;main.c: 48:     VREGCON = 0b00000011;
+  3051                           ;main.c: 53:     VREGCON = 0b00000011;
   3052     047F  3003               	movlw	3
   3053     0480  0150               	movlb	16	; select bank16
   3054     0481  0092               	movwf	18	;volatile
   3055                           
-  3056                           ;main.c: 51:     TRISA = 0xFF;
+  3056                           ;main.c: 56:     TRISA = 0xFF;
   3057     0482  30FF               	movlw	255
   3058     0483  0140               	movlb	0	; select bank0
   3059     0484  0092               	movwf	18	;volatile
   3060                           
-  3061                           ;main.c: 52:     TRISC = 0xFF;
+  3061                           ;main.c: 57:     TRISC = 0xFF;
   3062     0485  30FF               	movlw	255
   3063     0486  0094               	movwf	20	;volatile
   3064     0487                     l1054:
   3065                           
-  3066                           ;main.c: 53:     ANSELA = 0;
+  3066                           ;main.c: 58:     ANSELA = 0;
   3067     0487  017E               	movlb	62	; select bank62
   3068     0488  01B8               	clrf	56	;volatile
   3069     0489                     l1056:
   3070                           
-  3071                           ;main.c: 54:     ANSELC = 0;
+  3071                           ;main.c: 59:     ANSELC = 0;
   3072     0489  01CE               	clrf	78	;volatile
   3073     048A                     l1058:
   3074                           
-  3075                           ;main.c: 55:     ANSELAbits.ANSA4 = 1;
+  3075                           ;main.c: 60:     ANSELAbits.ANSA4 = 1;
   3076     048A  1638               	bsf	56,4	;volatile
   3077     048B                     l1060:
   3078                           
-  3079                           ;main.c: 56:     ANSELCbits.ANSC4 = 1;
+  3079                           ;main.c: 61:     ANSELCbits.ANSC4 = 1;
   3080     048B  164E               	bsf	78,4	;volatile
   3081     048C                     l1062:
   3082                           
-  3083                           ;main.c: 58:     ODCONAbits.ODCA5 = 0;
+  3083                           ;main.c: 63:     ODCONAbits.ODCA5 = 0;
   3084     048C  12BA               	bcf	58,5	;volatile
   3085     048D                     l1064:
   3086                           
-  3087                           ;main.c: 59:     ODCONCbits.ODCC5 = 0;
+  3087                           ;main.c: 64:     ODCONCbits.ODCC5 = 0;
   3088     048D  12D0               	bcf	80,5	;volatile
   3089     048E                     l1066:
   3090                           
-  3091                           ;main.c: 60:     TRISAbits.TRISA5 = 0;
+  3091                           ;main.c: 65:     TRISAbits.TRISA5 = 0;
   3092     048E  0140               	movlb	0	; select bank0
   3093     048F  1292               	bcf	18,5	;volatile
   3094     0490                     l1068:
   3095                           
-  3096                           ;main.c: 61:     TRISCbits.TRISC5 = 0;
+  3096                           ;main.c: 66:     TRISCbits.TRISC5 = 0;
   3097     0490  1294               	bcf	20,5	;volatile
   3098     0491                     l1070:
   3099                           
-  3100                           ;main.c: 63:     ODCONCbits.ODCC2 = 0;
+  3100                           ;main.c: 68:     ODCONCbits.ODCC2 = 0;
   3101     0491  017E               	movlb	62	; select bank62
   3102     0492  1150               	bcf	80,2	;volatile
   3103     0493                     l1072:
   3104                           
-  3105                           ;main.c: 64:     ODCONCbits.ODCC3 = 0;
+  3105                           ;main.c: 69:     ODCONCbits.ODCC3 = 0;
   3106     0493  11D0               	bcf	80,3	;volatile
   3107     0494                     l1074:
   3108                           
-  3109                           ;main.c: 65:     TRISCbits.TRISC2 = 0;
+  3109                           ;main.c: 70:     TRISCbits.TRISC2 = 0;
   3110     0494  0140               	movlb	0	; select bank0
   3111     0495  1114               	bcf	20,2	;volatile
   3112     0496                     l1076:
   3113                           
-  3114                           ;main.c: 66:     TRISCbits.TRISC3 = 0;
+  3114                           ;main.c: 71:     TRISCbits.TRISC3 = 0;
   3115     0496  1194               	bcf	20,3	;volatile
   3116     0497                     l60:
   3117     0497  0008               	return
@@ -3524,7 +3524,7 @@ SFR63                0      0       0      64        0.0%
 
 
 Microchip Technology PIC Macro Assembler V2.45 build 20230818022343 
-Symbol Table                                                                                   Sun Mar 10 10:49:18 2024
+Symbol Table                                                                                   Tue Apr 09 23:34:07 2024
 
                            _x 007C                             _y 004A                   _rotate_left 003E  
                           l60 0497                            l57 051D                            l74 05F4  

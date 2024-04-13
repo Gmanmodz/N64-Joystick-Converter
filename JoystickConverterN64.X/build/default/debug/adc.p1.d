@@ -1,0 +1,3 @@
+build/default/debug/adc.p1:  \
+adc.c  \
+PICCONFIG.h 

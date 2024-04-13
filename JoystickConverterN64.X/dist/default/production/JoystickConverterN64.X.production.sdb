@@ -3,7 +3,7 @@
 [d edition pro ]
 [d chip 16F15324 ]
 [d frameptr 6 ]
-"11 C:\Users\Gunnar\Desktop\JoystickConverterN64.X\adc.c
+"11 C:\Users\Gunnar\Desktop\N64-Joystick-Converter-\JoystickConverterN64.X\adc.c
 [v _readADC readADC `(us  1 e 2 0 ]
 "5 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\common\awdiv.c
 [v ___awdiv __awdiv `(i  1 e 2 0 ]
@@ -13,19 +13,19 @@
 [v ___wmul __wmul `(ui  1 e 2 0 ]
 "4 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\common\Umul8_16.c
 [v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
-"40 C:\Users\Gunnar\Desktop\JoystickConverterN64.X\main.c
+"45 C:\Users\Gunnar\Desktop\N64-Joystick-Converter-\JoystickConverterN64.X\main.c
 [v _Map Map `(s  1 s 2 Map ]
-"45
+"50
 [v _PIC_SETUP PIC_SETUP `(v  1 e 1 0 ]
-"69
+"74
 [v _get_y get_y `(s  1 e 2 0 ]
-"79
+"84
 [v _get_x get_x `(s  1 e 2 0 ]
-"89
+"94
 [v _joystick_calibration joystick_calibration `(v  1 e 1 0 ]
-"126
+"131
 [v _main main `(v  1 e 1 0 ]
-"7 C:\Users\Gunnar\Desktop\JoystickConverterN64.X\Nvm.c
+"7 C:\Users\Gunnar\Desktop\N64-Joystick-Converter-\JoystickConverterN64.X\Nvm.c
 [v _eepromWrite eepromWrite `(v  1 e 1 0 ]
 "29
 [v _eepromRead eepromRead `(uc  1 e 1 0 ]
@@ -187,7 +187,7 @@
 [v _RC0 RC0 `VEb  1 e 0 @112 ]
 "21700
 [v _RC1 RC1 `VEb  1 e 0 @113 ]
-"14 C:\Users\Gunnar\Desktop\JoystickConverterN64.X\main.c
+"14 C:\Users\Gunnar\Desktop\N64-Joystick-Converter-\JoystickConverterN64.X\main.c
 [v _rotate_right rotate_right `[4]uc  1 e 4 0 ]
 "15
 [v _rotate_left rotate_left `[4]uc  1 e 4 0 ]
@@ -203,29 +203,29 @@
 [v _SX_MIN SX_MIN `uc  1 e 1 0 ]
 "24
 [v _SX_MAX SX_MAX `uc  1 e 1 0 ]
-"126
+"131
 [v _main main `(v  1 e 1 0 ]
 {
-"147
+"152
 [v main@y_steps y_steps `s  1 a 2 26 ]
-"146
-[v main@x_steps x_steps `s  1 a 2 24 ]
-"143
-[v main@y_prev y_prev `s  1 a 2 22 ]
-"142
-[v main@x_prev x_prev `s  1 a 2 20 ]
 "151
+[v main@x_steps x_steps `s  1 a 2 24 ]
+"148
+[v main@y_prev y_prev `s  1 a 2 22 ]
+"147
+[v main@x_prev x_prev `s  1 a 2 20 ]
+"156
 [v main@y_out y_out `uc  1 a 1 29 ]
-"150
+"155
 [v main@x_out x_out `uc  1 a 1 28 ]
-"201
+"206
 } 0
-"89
+"94
 [v _joystick_calibration joystick_calibration `(v  1 e 1 0 ]
 {
-"124
+"129
 } 0
-"7 C:\Users\Gunnar\Desktop\JoystickConverterN64.X\Nvm.c
+"7 C:\Users\Gunnar\Desktop\N64-Joystick-Converter-\JoystickConverterN64.X\Nvm.c
 [v _eepromWrite eepromWrite `(v  1 e 1 0 ]
 {
 [v eepromWrite@address address `uc  1 a 1 wreg ]
@@ -243,19 +243,19 @@
 {
 "49
 } 0
-"69 C:\Users\Gunnar\Desktop\JoystickConverterN64.X\main.c
+"74 C:\Users\Gunnar\Desktop\N64-Joystick-Converter-\JoystickConverterN64.X\main.c
 [v _get_y get_y `(s  1 e 2 0 ]
 {
 [v get_y@y y `s  1 p 2 14 ]
-"77
+"82
 } 0
-"79
+"84
 [v _get_x get_x `(s  1 e 2 0 ]
 {
 [v get_x@x x `s  1 p 2 14 ]
-"87
+"92
 } 0
-"11 C:\Users\Gunnar\Desktop\JoystickConverterN64.X\adc.c
+"11 C:\Users\Gunnar\Desktop\N64-Joystick-Converter-\JoystickConverterN64.X\adc.c
 [v _readADC readADC `(us  1 e 2 0 ]
 {
 [v readADC@channel channel `uc  1 a 1 wreg ]
@@ -264,7 +264,7 @@
 [v readADC@channel channel `uc  1 a 1 4 ]
 "23
 } 0
-"40 C:\Users\Gunnar\Desktop\JoystickConverterN64.X\main.c
+"45 C:\Users\Gunnar\Desktop\N64-Joystick-Converter-\JoystickConverterN64.X\main.c
 [v _Map Map `(s  1 s 2 Map ]
 {
 [v Map@x x `i  1 p 2 4 ]
@@ -272,7 +272,7 @@
 [v Map@inMax inMax `i  1 p 2 8 ]
 [v Map@outMin outMin `i  1 p 2 10 ]
 [v Map@outMax outMax `i  1 p 2 12 ]
-"43
+"48
 } 0
 "15 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\common\Umul16.c
 [v ___wmul __wmul `(ui  1 e 2 0 ]
@@ -297,7 +297,7 @@
 [v ___awdiv@dividend dividend `i  1 p 2 8 ]
 "41
 } 0
-"29 C:\Users\Gunnar\Desktop\JoystickConverterN64.X\Nvm.c
+"29 C:\Users\Gunnar\Desktop\N64-Joystick-Converter-\JoystickConverterN64.X\Nvm.c
 [v _eepromRead eepromRead `(uc  1 e 1 0 ]
 {
 [v eepromRead@address address `uc  1 a 1 wreg ]
@@ -309,8 +309,8 @@
 [v eepromRead@address address `uc  1 a 1 0 ]
 "43
 } 0
-"45 C:\Users\Gunnar\Desktop\JoystickConverterN64.X\main.c
+"50 C:\Users\Gunnar\Desktop\N64-Joystick-Converter-\JoystickConverterN64.X\main.c
 [v _PIC_SETUP PIC_SETUP `(v  1 e 1 0 ]
 {
-"67
+"72
 } 0

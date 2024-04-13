@@ -11052,7 +11052,7 @@ uint8_t SY_MIN = 125;
 uint8_t SY_MAX = 125;
 uint8_t SX_MIN = 125;
 uint8_t SX_MAX = 125;
-# 40 "main.c"
+# 45 "main.c"
 static int16_t Map(int x, int inMin, int inMax, int outMin, int outMax) {
 
     return (((x - inMin) * (outMax - outMin)) / (inMax - inMin)) +outMin;
@@ -11087,7 +11087,7 @@ int16_t get_y(int16_t y) {
 
     if(y < SY_MIN) y = SY_MIN;
     else if(y > SY_MAX) y = SY_MAX;
-    y = Map(y, SY_MIN, SY_MAX, 37, 218);
+    y = Map(y, SY_MIN, SY_MAX, 42, 213);
     if( (y < (127 + 19)) && (y > (127 - 19)) ) y = 127;
     return y;
 }
@@ -11097,7 +11097,7 @@ int16_t get_x(int16_t x) {
 
     if(x < SX_MIN) x = SX_MIN;
     else if(x > SX_MAX) x = SX_MAX;
-    x = Map(x, SX_MIN, SX_MAX, 37, 218);
+    x = Map(x, SX_MIN, SX_MAX, 42, 213);
     if( (x < (127 + 19)) && (x > (127 - 19)) ) x = 127;
     return x;
 }

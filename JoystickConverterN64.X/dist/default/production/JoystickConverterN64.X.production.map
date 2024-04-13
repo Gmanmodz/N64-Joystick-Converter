@@ -6,10 +6,10 @@ Linker command line:
   --edf=C:\Program Files\Microchip\xc8\v2.45\pic\dat\20230818022343_en.msgs \
   -cn -h+dist/default/production\JoystickConverterN64.X.production.sym \
   --cmf=dist/default/production\JoystickConverterN64.X.production.cmf -z \
-  -Q16F15324 -oC:\Users\Gunnar\AppData\Local\Temp\xcAs14g.\driver_tmp_3.o \
+  -Q16F15324 -oC:\Users\Gunnar\AppData\Local\Temp\xcAs14s.\driver_tmp_3.o \
   --defsym=__MPLAB_BUILD=1 --fixupoverflow=error \
   -Mdist/default/production/JoystickConverterN64.X.production.map \
-  --md=C:\Users\Gunnar\AppData\Local\Temp\xcAs14g.\driver_tmp_0.dat -E1 \
+  --md=C:\Users\Gunnar\AppData\Local\Temp\xcAs14s.\driver_tmp_0.dat -E1 \
   -ver=XC8 Compiler --acfsm=1493 -ACODE=00h-07FFhx2 -ASTRCODE=00h-0FFFh \
   -ASTRING=00h-0FFhx16 -ACONST=00h-0FFhx16 -AENTRY=00h-0FFhx16 \
   -ACOMMON=070h-07Fh -ABANK0=020h-06Fh -ABANK1=0A0h-0EFh \
@@ -42,7 +42,7 @@ Linker command line:
   -DCODE=2 -DSTRCODE=2 -DSTRING=2 -DCONST=2 -DENTRY=2 \
   -preset_vec=00h,intentry,init,end_init -ppowerup=CODE -pcinit=CODE \
   -pfunctab=ENTRY -k \
-  C:\Users\Gunnar\AppData\Local\Temp\xcAs14g.\driver_tmp_12.o \
+  C:\Users\Gunnar\AppData\Local\Temp\xcAs14s.\driver_tmp_12.o \
   dist/default/production\JoystickConverterN64.X.production.o 
 
 Object code version is 3.11
@@ -52,7 +52,7 @@ Machine type is 16F15324
 
 
                 Name                               Link     Load   Length Selector   Space Scale
-C:\Users\Gunnar\AppData\Local\Temp\xcAs14g.\driver_tmp_12.o
+C:\Users\Gunnar\AppData\Local\Temp\xcAs14s.\driver_tmp_12.o
                 end_init                              2        2        2        0       0
                 reset_vec                             0        0        2        0       0
                 config                             8007     8007        5        0       4

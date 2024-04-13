@@ -23,6 +23,11 @@ uint8_t SY_MAX = 125;
 uint8_t SX_MIN = 125;
 uint8_t SX_MAX = 125;
 
+//#define N64MAXSTEPS 218
+//#define N64MINSTEPS 37
+#define N64MAXSTEPS 213
+#define N64MINSTEPS 42
+
 #define SX_MIN_EEPROM 0x00
 #define SX_MAX_EEPROM 0x01
 #define SY_MIN_EEPROM 0x02
@@ -71,7 +76,7 @@ int16_t get_y(int16_t y) {
     
     if(y < SY_MIN) y = SY_MIN;
     else if(y > SY_MAX) y = SY_MAX;   
-    y = Map(y, SY_MIN, SY_MAX, 37, 218);    
+    y = Map(y, SY_MIN, SY_MAX, N64MINSTEPS, N64MAXSTEPS);    
     if( (y < (127 + dead_zone)) && (y > (127 - dead_zone)) ) y = 127;    
     return y;
 }
@@ -81,7 +86,7 @@ int16_t get_x(int16_t x) {
     
     if(x < SX_MIN) x = SX_MIN;
     else if(x > SX_MAX) x = SX_MAX;   
-    x = Map(x, SX_MIN, SX_MAX, 37, 218);   
+    x = Map(x, SX_MIN, SX_MAX, N64MINSTEPS, N64MAXSTEPS);   
     if( (x < (127 + dead_zone)) && (x > (127 - dead_zone)) ) x = 127;    
     return x;
 }

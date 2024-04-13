@@ -1,0 +1,8 @@
+
+Memory Summary:
+    Program space        used   3ACh (   940) of  1000h words   ( 22.9%)
+    Data space           used    3Ch (    60) of   200h bytes   ( 11.7%)
+    EEPROM space         None available
+    Configuration bits   used     5h (     5) of     5h words   (100.0%)
+    ID Location space    used     4h (     4) of     4h bytes   (100.0%)
+
