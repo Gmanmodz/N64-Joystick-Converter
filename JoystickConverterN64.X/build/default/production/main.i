@@ -11052,10 +11052,10 @@ uint8_t SY_MIN = 125;
 uint8_t SY_MAX = 125;
 uint8_t SX_MIN = 125;
 uint8_t SX_MAX = 125;
-# 45 "main.c"
+# 47 "main.c"
 static int16_t Map(int x, int inMin, int inMax, int outMin, int outMax) {
 
-    return (((x - inMin) * (outMax - outMin)) / (inMax - inMin)) +outMin;
+    return (int16_t)(((int32_t)(x - inMin) * (outMax - outMin)) / (inMax - inMin)) +outMin;
 }
 
 void PIC_SETUP(){
@@ -11082,24 +11082,20 @@ void PIC_SETUP(){
     TRISCbits.TRISC3 = 0;
 }
 
-int16_t get_y(int16_t y) {
+int16_t get_y() {
     y = readADC(0b010100);
-
     if(y < SY_MIN) y = SY_MIN;
-    else if(y > SY_MAX) y = SY_MAX;
-    y = Map(y, SY_MIN, SY_MAX, 42, 213);
+    if(y > SY_MAX) y = SY_MAX;
+    y = Map(y, SY_MIN, SY_MAX, 127-90, 127+90);
     if( (y < (127 + 19)) && (y > (127 - 19)) ) y = 127;
-    return y;
 }
 
-int16_t get_x(int16_t x) {
+int16_t get_x() {
     x = readADC(0b000100);
-
     if(x < SX_MIN) x = SX_MIN;
-    else if(x > SX_MAX) x = SX_MAX;
-    x = Map(x, SX_MIN, SX_MAX, 42, 213);
+    if(x > SX_MAX) x = SX_MAX;
+    x = Map(x, SX_MIN, SX_MAX, 127-90, 127+90);
     if( (x < (127 + 19)) && (x > (127 - 19)) ) x = 127;
-    return x;
 }
 
 void joystick_calibration(){
@@ -11152,8 +11148,8 @@ void main() {
     SY_MAX = eepromRead(0x03);
 
 
-    y = get_y(y);
-    x = get_x(x);
+    get_y();
+    get_x();
 
     int16_t x_prev = x;
     int16_t y_prev = y;
@@ -11172,12 +11168,11 @@ void main() {
     LATCbits.LATC3 = x_out>>1;
 
  while(1) {
-
         __asm("clrwdt");
 
 
-        y = (int16_t) get_y(y);
-        x = (int16_t) get_x(x);
+        get_y();
+        get_x();
 
   x_steps = (int16_t) x - x_prev;
   y_steps = (int16_t) y - y_prev;
@@ -11186,12 +11181,10 @@ void main() {
   y_prev = y;
 
   while((x_steps != 0) || (y_steps != 0)) {
-
    if(x_steps > 0) {
     x_out = rotate_right[x_out];
     x_steps--;
-   }
-   if(x_steps < 0) {
+   } else if(x_steps < 0) {
     x_out = rotate_left[x_out];
     x_steps++;
    }
@@ -11199,8 +11192,7 @@ void main() {
    if(y_steps > 0) {
     y_out = rotate_right[y_out];
     y_steps--;
-   }
-   if(y_steps < 0) {
+   } else if(y_steps < 0) {
     y_out = rotate_left[y_out];
     y_steps++;
    }
@@ -11211,7 +11203,6 @@ void main() {
 
             LATCbits.LATC2 = x_out;
             LATCbits.LATC3 = x_out>>1;
-
   }
  }
 }
