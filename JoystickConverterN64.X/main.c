@@ -119,10 +119,21 @@ void joystick_calibration(){
         }  
         
         //write the new values to eeprom
+        /*
         eepromWrite(SX_MIN_EEPROM, SX_MIN);
         eepromWrite(SX_MAX_EEPROM, SX_MAX);
         eepromWrite(SY_MIN_EEPROM, SY_MIN);
         eepromWrite(SY_MAX_EEPROM, SY_MAX);
+        */
+        //https://bitbuilt.net/forums/threads/n64-controller-module.6215/#post-73443
+        eepromWrite(SX_MIN_EEPROM, SX_MIN);
+        __delay_ms(5); //seems excessive with writes checking the WR bit, but this makes writing more stable
+        eepromWrite(SX_MAX_EEPROM, SX_MAX);
+        __delay_ms(5);
+        eepromWrite(SY_MIN_EEPROM, SY_MIN);
+        __delay_ms(5);
+        eepromWrite(SY_MAX_EEPROM, SY_MAX);
+        __delay_ms(5);
     }    
 }
 

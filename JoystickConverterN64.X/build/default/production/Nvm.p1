@@ -957,107 +957,107 @@ Version 4.0 HI-TECH Software Intermediate Code
 "18628
 [; ;C:\Program Files\Microchip\xc8\v2.45\pic\include\proc\pic16f15324.h: 18628: __asm("TOSH equ 01FEFh");
 [; <" TOSH equ 01FEFh ;# ">
-"7 Nvm.c
-[; ;Nvm.c: 7: void eepromWrite(unsigned char address, char data) {
+"33 Nvm.c
+[; ;Nvm.c: 33: void eepromWrite(unsigned char address, char data) {
 [v _eepromWrite `(v ~T0 @X0 1 ef2`uc`uc ]
 {
 [e :U _eepromWrite ]
 [v _address `uc ~T0 @X0 1 r1 ]
 [v _data `uc ~T0 @X0 1 r2 ]
 [f ]
-"9
-[; ;Nvm.c: 9:     unsigned char interruptStatus = INTCONbits.GIE;
+"35
+[; ;Nvm.c: 35:     unsigned char interruptStatus = INTCONbits.GIE;
 [v _interruptStatus `uc ~T0 @X0 1 a ]
 [e = _interruptStatus . . _INTCONbits 0 3 ]
-"11
-[; ;Nvm.c: 11:     INTCONbits.GIE = 0;
+"37
+[; ;Nvm.c: 37:     INTCONbits.GIE = 0;
 [e = . . _INTCONbits 0 3 -> -> 0 `i `uc ]
-"12
-[; ;Nvm.c: 12:     NVMCON1bits.NVMREGS = 1;
+"38
+[; ;Nvm.c: 38:     NVMCON1bits.NVMREGS = 1;
 [e = . . _NVMCON1bits 0 6 -> -> 1 `i `uc ]
-"13
-[; ;Nvm.c: 13:     NVMCON1bits.WREN = 1;
+"39
+[; ;Nvm.c: 39:     NVMCON1bits.WREN = 1;
 [e = . . _NVMCON1bits 0 2 -> -> 1 `i `uc ]
-"16
-[; ;Nvm.c: 16:     NVMADRH = 0x80;
-[e = _NVMADRH -> -> 128 `i `uc ]
-"17
-[; ;Nvm.c: 17:     NVMADRL = address;
+"42
+[; ;Nvm.c: 42:     NVMADRH = 0x00;
+[e = _NVMADRH -> -> 0 `i `uc ]
+"43
+[; ;Nvm.c: 43:     NVMADRL = address;
 [e = _NVMADRL _address ]
-"18
-[; ;Nvm.c: 18:     NVMDATL = data;
+"44
+[; ;Nvm.c: 44:     NVMDATL = data;
 [e = _NVMDATL -> _data `uc ]
-"20
-[; ;Nvm.c: 20:     nvmUnlock();
+"46
+[; ;Nvm.c: 46:     nvmUnlock();
 [e ( _nvmUnlock ..  ]
-"22
-[; ;Nvm.c: 22:     while (NVMCON1bits.WR);
+"48
+[; ;Nvm.c: 48:     while (NVMCON1bits.WR);
 [e $U 875  ]
 [e :U 876 ]
 [e :U 875 ]
 [e $ != -> . . _NVMCON1bits 0 1 `i -> 0 `i 876  ]
 [e :U 877 ]
-"24
-[; ;Nvm.c: 24:     NVMCON1bits.WREN = 0;
+"50
+[; ;Nvm.c: 50:     NVMCON1bits.WREN = 0;
 [e = . . _NVMCON1bits 0 2 -> -> 0 `i `uc ]
-"26
-[; ;Nvm.c: 26:     if (interruptStatus) INTCONbits.GIE = 1;
+"52
+[; ;Nvm.c: 52:     if (interruptStatus) INTCONbits.GIE = 1;
 [e $ ! != -> _interruptStatus `i -> 0 `i 878  ]
 [e = . . _INTCONbits 0 3 -> -> 1 `i `uc ]
 [e :U 878 ]
-"27
-[; ;Nvm.c: 27: }
+"53
+[; ;Nvm.c: 53: }
 [e :UE 874 ]
 }
-"29
-[; ;Nvm.c: 29: char eepromRead(unsigned char address) {
+"55
+[; ;Nvm.c: 55: char eepromRead(unsigned char address) {
 [v _eepromRead `(uc ~T0 @X0 1 ef1`uc ]
 {
 [e :U _eepromRead ]
 [v _address `uc ~T0 @X0 1 r1 ]
 [f ]
-"31
-[; ;Nvm.c: 31:     char data;
+"57
+[; ;Nvm.c: 57:     char data;
 [v _data `uc ~T0 @X0 1 a ]
-"33
-[; ;Nvm.c: 33:     NVMCON1bits.NVMREGS = 1;
+"59
+[; ;Nvm.c: 59:     NVMCON1bits.NVMREGS = 1;
 [e = . . _NVMCON1bits 0 6 -> -> 1 `i `uc ]
-"36
-[; ;Nvm.c: 36:     NVMADRH = 0x80;
+"62
+[; ;Nvm.c: 62:     NVMADRH = 0x80;
 [e = _NVMADRH -> -> 128 `i `uc ]
-"37
-[; ;Nvm.c: 37:     NVMADRL = address;
+"63
+[; ;Nvm.c: 63:     NVMADRL = address;
 [e = _NVMADRL _address ]
-"38
-[; ;Nvm.c: 38:     NVMCON1bits.RD = 1;
+"64
+[; ;Nvm.c: 64:     NVMCON1bits.RD = 1;
 [e = . . _NVMCON1bits 0 0 -> -> 1 `i `uc ]
-"40
-[; ;Nvm.c: 40:     data = NVMDATL;
+"66
+[; ;Nvm.c: 66:     data = NVMDATL;
 [e = _data -> _NVMDATL `uc ]
-"42
-[; ;Nvm.c: 42:     return data;
+"68
+[; ;Nvm.c: 68:     return data;
 [e ) _data ]
 [e $UE 879  ]
-"43
-[; ;Nvm.c: 43: }
+"69
+[; ;Nvm.c: 69: }
 [e :UE 879 ]
 }
-"45
-[; ;Nvm.c: 45: void nvmUnlock() {
+"71
+[; ;Nvm.c: 71: void nvmUnlock() {
 [v _nvmUnlock `(v ~T0 @X0 1 ef ]
 {
 [e :U _nvmUnlock ]
 [f ]
-"46
-[; ;Nvm.c: 46:     NVMCON2 = 0x55;
+"72
+[; ;Nvm.c: 72:     NVMCON2 = 0x55;
 [e = _NVMCON2 -> -> 85 `i `uc ]
-"47
-[; ;Nvm.c: 47:     NVMCON2 = 0xAA;
+"73
+[; ;Nvm.c: 73:     NVMCON2 = 0xAA;
 [e = _NVMCON2 -> -> 170 `i `uc ]
-"48
-[; ;Nvm.c: 48:     NVMCON1bits.WR = 1;
+"74
+[; ;Nvm.c: 74:     NVMCON1bits.WR = 1;
 [e = . . _NVMCON1bits 0 1 -> -> 1 `i `uc ]
-"49
-[; ;Nvm.c: 49: }
+"75
+[; ;Nvm.c: 75: }
 [e :UE 880 ]
 }

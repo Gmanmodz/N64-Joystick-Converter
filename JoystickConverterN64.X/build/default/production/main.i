@@ -11126,12 +11126,15 @@ void joystick_calibration(){
             if(x > SX_MAX) SX_MAX = x;
             if(x < SX_MIN) SX_MIN = x;
         }
-
-
+# 129 "main.c"
         eepromWrite(0x00, SX_MIN);
+        _delay((unsigned long)((5)*(32000000/4000.0)));
         eepromWrite(0x01, SX_MAX);
+        _delay((unsigned long)((5)*(32000000/4000.0)));
         eepromWrite(0x02, SY_MIN);
+        _delay((unsigned long)((5)*(32000000/4000.0)));
         eepromWrite(0x03, SY_MAX);
+        _delay((unsigned long)((5)*(32000000/4000.0)));
     }
 }
 

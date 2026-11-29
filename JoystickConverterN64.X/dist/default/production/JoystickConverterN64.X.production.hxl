@@ -1,32 +1,35 @@
 ### HEXMate logfile and output summary ###
 
 ### Command-line arguments ###
- C:\Users\Gunnar\AppData\Local\Temp\xcAsck0.\driver_tmp_3.o
+ C:\Users\Gunnar\AppData\Local\Temp\xcAsefc.\driver_tmp_3.o
  -Odist/default/production\JoystickConverterN64.X.production.hex
  -logfile=dist/default/production\JoystickConverterN64.X.production.hxl
  -addressing=2
 
 ### Memory Usage ###
  Input file ranges:
-  0h - 7h		(C:\Users\Gunnar\AppData\Local\Temp\xcAsck0.\driver_tmp_3.o)
-  846h - FFFh		(C:\Users\Gunnar\AppData\Local\Temp\xcAsck0.\driver_tmp_3.o)
-  10000h - 10007h		(C:\Users\Gunnar\AppData\Local\Temp\xcAsck0.\driver_tmp_3.o)
-  1000Eh - 10017h		(C:\Users\Gunnar\AppData\Local\Temp\xcAsck0.\driver_tmp_3.o)
+  0h - 7h		(C:\Users\Gunnar\AppData\Local\Temp\xcAsefc.\driver_tmp_3.o)
+  810h - FFFh		(C:\Users\Gunnar\AppData\Local\Temp\xcAsefc.\driver_tmp_3.o)
+  10000h - 10007h		(C:\Users\Gunnar\AppData\Local\Temp\xcAsefc.\driver_tmp_3.o)
+  1000Eh - 10017h		(C:\Users\Gunnar\AppData\Local\Temp\xcAsefc.\driver_tmp_3.o)
  Unused ranges:
-  8h - 845h
+  8h - 80Fh
   1000h - FFFFh
   10008h - 1000Dh
 
 ### Hex Memory Map ###
  Legend:
   -- = Unused memory
-  H1 = Input file             (C:\Users\Gunnar\AppData\Local\Temp\xcAsck0.\driver_tmp_3.o)
+  H1 = Input file             (C:\Users\Gunnar\AppData\Local\Temp\xcAsefc.\driver_tmp_3.o)
 ----------------------------------------------------------
          | 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
 ----------------------------------------------------------
 00000000 | H1 H1 H1 H1 H1 H1 H1 H1 -- -- -- -- -- -- -- --
 ----------------------------------------------------------
-00000840 | -- -- -- -- -- -- H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00000810 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00000820 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00000830 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00000840 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
 00000850 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
 00000860 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
 00000870 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1

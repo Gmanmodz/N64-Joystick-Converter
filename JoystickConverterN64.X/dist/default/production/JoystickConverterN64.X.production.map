@@ -6,10 +6,10 @@ Linker command line:
   --edf=C:\Program Files\Microchip\xc8\v2.45\pic\dat\20230818022343_en.msgs \
   -cn -h+dist/default/production\JoystickConverterN64.X.production.sym \
   --cmf=dist/default/production\JoystickConverterN64.X.production.cmf -z \
-  -Q16F15324 -oC:\Users\Gunnar\AppData\Local\Temp\xcAsck0.\driver_tmp_3.o \
+  -Q16F15324 -oC:\Users\Gunnar\AppData\Local\Temp\xcAsefc.\driver_tmp_3.o \
   --defsym=__MPLAB_BUILD=1 --fixupoverflow=error \
   -Mdist/default/production/JoystickConverterN64.X.production.map \
-  --md=C:\Users\Gunnar\AppData\Local\Temp\xcAsck0.\driver_tmp_0.dat -E1 \
+  --md=C:\Users\Gunnar\AppData\Local\Temp\xcAsefc.\driver_tmp_0.dat -E1 \
   -ver=XC8 Compiler --acfsm=1493 -ACODE=00h-07FFhx2 -ASTRCODE=00h-0FFFh \
   -ASTRING=00h-0FFhx16 -ACONST=00h-0FFhx16 -AENTRY=00h-0FFhx16 \
   -ACOMMON=070h-07Fh -ABANK0=020h-06Fh -ABANK1=0A0h-0EFh \
@@ -42,7 +42,7 @@ Linker command line:
   -DCODE=2 -DSTRCODE=2 -DSTRING=2 -DCONST=2 -DENTRY=2 \
   -preset_vec=00h,intentry,init,end_init -ppowerup=CODE -pcinit=CODE \
   -pfunctab=ENTRY -k \
-  C:\Users\Gunnar\AppData\Local\Temp\xcAsck0.\driver_tmp_12.o \
+  C:\Users\Gunnar\AppData\Local\Temp\xcAsefc.\driver_tmp_12.o \
   dist/default/production\JoystickConverterN64.X.production.o 
 
 Object code version is 3.11
@@ -52,7 +52,7 @@ Machine type is 16F15324
 
 
                 Name                               Link     Load   Length Selector   Space Scale
-C:\Users\Gunnar\AppData\Local\Temp\xcAsck0.\driver_tmp_12.o
+C:\Users\Gunnar\AppData\Local\Temp\xcAsefc.\driver_tmp_12.o
                 end_init                              2        2        2        0       0
                 reset_vec                             0        0        2        0       0
                 config                             8007     8007        5        0       4
@@ -61,44 +61,44 @@ dist/default/production\JoystickConverterN64.X.production.o
                 cinit                               7ED      7ED       13      FDA       0
                 config                             8007     8007        5        0       4
                 idloc                              8000     8000        4        0       5
-                text11                              448      448       1B      890       0
-                text10                              430      430        C      860       0
-                text9                               5FD      5FD       90      BFA       0
-                text8                               4A5      4A5       33      94A       0
-                text7                               4D8      4D8       39      9B0       0
-                text6                               482      482       23      904       0
-                text5                               511      511       76      A22       0
-                text4                               587      587       76      B0E       0
-                text3                               429      429        7      852       0
-                text2                               463      463       1F      8C6       0
-                text1                               68D      68D       94      D1A       0
+                text11                              42D      42D       1B      85A       0
+                text10                              415      415        C      82A       0
+                text9                               5E1      5E1       90      BC2       0
+                text8                               489      489       33      912       0
+                text7                               4BC      4BC       39      978       0
+                text6                               466      466       23      8CC       0
+                text5                               4F5      4F5       76      9EA       0
+                text4                               56B      56B       76      AD6       0
+                text3                               40E      40E        7      81C       0
+                text2                               448      448       1E      890       0
+                text1                               671      671       B0      CE2       0
                 maintext                            721      721       CC      E42       0
                 cstackBANK0                          20       20       26       20       1
                 cstackCOMMON                         70       70        E       70       1
-                inittext                            423      423        6      846       0
+                inittext                            408      408        6      810       0
                 dataBANK0                            46       46        C       20       1
                 bssBANK0                             52       52        4       20       1
-                idataBANK0                          43C      43C        C      878       0
+                idataBANK0                          421      421        C      842       0
 
 TOTAL           Name                               Link     Load   Length     Space
         CLASS   CODE           
                 end_init                              2        2        2         0
                 cinit                               7ED      7ED       13         0
                 reset_vec                             0        0        2         0
-                text11                              448      448       1B         0
-                text10                              430      430        C         0
-                text9                               5FD      5FD       90         0
-                text8                               4A5      4A5       33         0
-                text7                               4D8      4D8       39         0
-                text6                               482      482       23         0
-                text5                               511      511       76         0
-                text4                               587      587       76         0
-                text3                               429      429        7         0
-                text2                               463      463       1F         0
-                text1                               68D      68D       94         0
+                text11                              42D      42D       1B         0
+                text10                              415      415        C         0
+                text9                               5E1      5E1       90         0
+                text8                               489      489       33         0
+                text7                               4BC      4BC       39         0
+                text6                               466      466       23         0
+                text5                               4F5      4F5       76         0
+                text4                               56B      56B       76         0
+                text3                               40E      40E        7         0
+                text2                               448      448       1E         0
+                text1                               671      671       B0         0
                 maintext                            721      721       CC         0
-                inittext                            423      423        6         0
-                idataBANK0                          43C      43C        C         0
+                inittext                            408      408        6         0
+                idataBANK0                          421      421        C         0
 
         CLASS   STRCODE        
 
@@ -396,19 +396,19 @@ SEGMENTS        Name                           Load    Length   Top    Selector 
                 reset_vec                      000000  000004  000004         0       0  CODE        2
                 cstackBANK0                    000020  000036  000056        20       1  BANK0       1
                 cstackCOMMON                   000070  00000E  00007E        70       1  COMMON      1
-                inittext                       000423  000006  000429       846       0  CODE        2
-                text3                          000429  000007  000430       852       0  CODE        2
-                text10                         000430  00000C  00043C       860       0  CODE        2
-                idataBANK0                     00043C  00000C  000448       878       0  CODE        2
-                text11                         000448  00001B  000463       890       0  CODE        2
-                text2                          000463  00001F  000482       8C6       0  CODE        2
-                text6                          000482  000023  0004A5       904       0  CODE        2
-                text8                          0004A5  000033  0004D8       94A       0  CODE        2
-                text7                          0004D8  000039  000511       9B0       0  CODE        2
-                text5                          000511  000076  000587       A22       0  CODE        2
-                text4                          000587  000076  0005FD       B0E       0  CODE        2
-                text9                          0005FD  000090  00068D       BFA       0  CODE        2
-                text1                          00068D  000094  000721       D1A       0  CODE        2
+                inittext                       000408  000006  00040E       810       0  CODE        2
+                text3                          00040E  000007  000415       81C       0  CODE        2
+                text10                         000415  00000C  000421       82A       0  CODE        2
+                idataBANK0                     000421  00000C  00042D       842       0  CODE        2
+                text11                         00042D  00001B  000448       85A       0  CODE        2
+                text2                          000448  00001E  000466       890       0  CODE        2
+                text6                          000466  000023  000489       8CC       0  CODE        2
+                text8                          000489  000033  0004BC       912       0  CODE        2
+                text7                          0004BC  000039  0004F5       978       0  CODE        2
+                text5                          0004F5  000076  00056B       9EA       0  CODE        2
+                text4                          00056B  000076  0005E1       AD6       0  CODE        2
+                text9                          0005E1  000090  000671       BC2       0  CODE        2
+                text1                          000671  0000B0  000721       CE2       0  CODE        2
                 maintext                       000721  0000CC  0007ED       E42       0  CODE        2
                 cinit                          0007ED  000013  000800       FDA       0  CODE        2
 
@@ -424,11 +424,11 @@ UNUSED ADDRESS RANGES
         BANK5            002A0-002EF              50           1
         BANK6            00320-0032F              10           1
         BIGRAM           02000-021EF             1F0           1
-        CODE             00004-00422             41F           2
+        CODE             00004-00407             404           2
                          00800-00FFF             800
-        CONST            00004-00422             100           2
+        CONST            00004-00407             100           2
                          00800-00FFF             100
-        ENTRY            00004-00422             100           2
+        ENTRY            00004-00407             100           2
                          00800-00FFF             100
         RAM              00056-0006F              1A           1
                          000A0-000EF              50
@@ -501,9 +501,9 @@ UNUSED ADDRESS RANGES
         SFR7             00380-003EF              70           1
         SFR8             00400-0046F              70           1
         SFR9             00480-004EF              70           1
-        STRCODE          00004-00422             41F           2
+        STRCODE          00004-00407             404           2
                          00800-00FFF             800
-        STRING           00004-00422             100           2
+        STRING           00004-00407             100           2
                          00800-00FFF             100
 
                                   Symbol Table
@@ -529,7 +529,7 @@ _CPUDOZEbits                  (abs)        0088C
 _INTCONbits                   (abs)        0000B
 _LATAbits                     (abs)        00018
 _LATCbits                     (abs)        0001A
-_Map                          text7        004D8
+_Map                          text7        004BC
 _NVMADRH                      (abs)        0081B
 _NVMADRL                      (abs)        0081A
 _NVMCON1bits                  (abs)        0081E
@@ -537,7 +537,7 @@ _NVMCON2                      (abs)        0081F
 _NVMDATL                      (abs)        0081C
 _ODCONAbits                   (abs)        01F3A
 _ODCONCbits                   (abs)        01F50
-_PIC_SETUP                    text11       00448
+_PIC_SETUP                    text11       0042D
 _RC0                          (abs)        00070
 _RC1                          (abs)        00071
 _SX_MAX                       dataBANK0    0004E
@@ -873,7 +873,7 @@ __Lstrings                    strings      00000
 __Ltext                       text         00000
 __S0                          (abs)        00800
 __S1                          (abs)        0007E
-___aldiv                      text9        005FD
+___aldiv                      text9        005E1
 ___aldiv@counter              cstackBANK0  00028
 ___aldiv@dividend             cstackBANK0  00024
 ___aldiv@divisor              cstackBANK0  00020
@@ -885,7 +885,7 @@ ___int_sp                     stack        00000
 ___int_stack_hi               stack        00000
 ___int_stack_lo               stack        00000
 ___latbits                    (abs)        00001
-___lmul                       text8        004A5
+___lmul                       text8        00489
 ___lmul@multiplicand          cstackCOMMON 00074
 ___lmul@multiplier            cstackCOMMON 00070
 ___lmul@product               cstackCOMMON 00078
@@ -894,45 +894,45 @@ ___stack_hi                   stack        00000
 ___stack_lo                   stack        00000
 ___stackhi                    (abs)        00000
 ___stacklo                    (abs)        00000
-__end_of_Map                  text7        00511
-__end_of_PIC_SETUP            text11       00463
-__end_of___aldiv              text9        0068D
-__end_of___lmul               text8        004D8
+__end_of_Map                  text7        004F5
+__end_of_PIC_SETUP            text11       00448
+__end_of___aldiv              text9        00671
+__end_of___lmul               text8        004BC
 __end_of__initialization      cinit        007FD
-__end_of_eepromRead           text10       0043C
-__end_of_eepromWrite          text2        00482
-__end_of_get_x                text5        00587
-__end_of_get_y                text4        005FD
+__end_of_eepromRead           text10       00421
+__end_of_eepromWrite          text2        00466
+__end_of_get_x                text5        0056B
+__end_of_get_y                text4        005E1
 __end_of_joystick_calibration text1        00721
 __end_of_main                 maintext     007ED
-__end_of_nvmUnlock            text3        00430
-__end_of_readADC              text6        004A5
+__end_of_nvmUnlock            text3        00415
+__end_of_readADC              text6        00489
 __initialization              cinit        007ED
 __pbssBANK0                   bssBANK0     00052
 __pcstackBANK0                cstackBANK0  00020
 __pcstackCOMMON               cstackCOMMON 00070
 __pdataBANK0                  dataBANK0    00046
-__pidataBANK0                 idataBANK0   0043C
+__pidataBANK0                 idataBANK0   00421
 __pmaintext                   maintext     00721
-__ptext1                      text1        0068D
-__ptext10                     text10       00430
-__ptext11                     text11       00448
-__ptext2                      text2        00463
-__ptext3                      text3        00429
-__ptext4                      text4        00587
-__ptext5                      text5        00511
-__ptext6                      text6        00482
-__ptext7                      text7        004D8
-__ptext8                      text8        004A5
-__ptext9                      text9        005FD
-_eepromRead                   text10       00430
-_eepromWrite                  text2        00463
-_get_x                        text5        00511
-_get_y                        text4        00587
-_joystick_calibration         text1        0068D
+__ptext1                      text1        00671
+__ptext10                     text10       00415
+__ptext11                     text11       0042D
+__ptext2                      text2        00448
+__ptext3                      text3        0040E
+__ptext4                      text4        0056B
+__ptext5                      text5        004F5
+__ptext6                      text6        00466
+__ptext7                      text7        004BC
+__ptext8                      text8        00489
+__ptext9                      text9        005E1
+_eepromRead                   text10       00415
+_eepromWrite                  text2        00448
+_get_x                        text5        004F5
+_get_y                        text4        0056B
+_joystick_calibration         text1        00671
 _main                         maintext     00721
-_nvmUnlock                    text3        00429
-_readADC                      text6        00482
+_nvmUnlock                    text3        0040E
+_readADC                      text6        00466
 _rotate_left                  dataBANK0    00046
 _rotate_right                 dataBANK0    0004A
 _x                            bssBANK0     00054
@@ -944,7 +944,7 @@ eepromWrite@address           cstackCOMMON 00071
 eepromWrite@data              cstackCOMMON 00070
 eepromWrite@interruptStatus   cstackCOMMON 00072
 end_of_initialization         cinit        007FD
-init_ram                      inittext     00423
+init_ram                      inittext     00408
 intlevel0                     functab      00000
 intlevel1                     functab      00000
 intlevel2                     functab      00000
@@ -968,24 +968,24 @@ MODULE INFORMATION
 
 Module		Function		Class		Link	Load	Size
 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\common\aldiv.c
-		___aldiv       		CODE           	05FD	0000	144
+		___aldiv       		CODE           	05E1	0000	144
 
 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\common\aldiv.c estimated size: 144
 
 Nvm.c
-		_nvmUnlock     		CODE           	0429	0000	7
-		_eepromWrite   		CODE           	0463	0000	31
-		_eepromRead    		CODE           	0430	0000	12
+		_nvmUnlock     		CODE           	040E	0000	7
+		_eepromWrite   		CODE           	0448	0000	30
+		_eepromRead    		CODE           	0415	0000	12
 
-Nvm.c estimated size: 50
+Nvm.c estimated size: 49
 
 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\common\Umul32.c
-		___lmul        		CODE           	04A5	0000	51
+		___lmul        		CODE           	0489	0000	51
 
 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\common\Umul32.c estimated size: 51
 
 adc.c
-		_readADC       		CODE           	0482	0000	35
+		_readADC       		CODE           	0466	0000	35
 
 adc.c estimated size: 35
 
@@ -995,12 +995,12 @@ shared
 shared estimated size: 16
 
 main.c
-		_get_x         		CODE           	0511	0000	118
+		_get_x         		CODE           	04F5	0000	118
 		_main          		CODE           	0721	0000	204
-		_get_y         		CODE           	0587	0000	118
-		_PIC_SETUP     		CODE           	0448	0000	27
-		_joystick_calibration		CODE           	068D	0000	148
-		_Map           		CODE           	04D8	0000	57
+		_get_y         		CODE           	056B	0000	118
+		_PIC_SETUP     		CODE           	042D	0000	27
+		_joystick_calibration		CODE           	0671	0000	176
+		_Map           		CODE           	04BC	0000	57
 
-main.c estimated size: 672
+main.c estimated size: 700
 

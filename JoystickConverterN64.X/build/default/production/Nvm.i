@@ -10992,8 +10992,7 @@ extern __bank0 __bit __timeout;
     void eepromWrite(unsigned char address, char data);
     void nvmUnlock();
 # 5 "Nvm.c" 2
-
-
+# 33 "Nvm.c"
 void eepromWrite(unsigned char address, char data) {
 
     unsigned char interruptStatus = INTCONbits.GIE;
@@ -11003,7 +11002,7 @@ void eepromWrite(unsigned char address, char data) {
     NVMCON1bits.WREN = 1;
 
 
-    NVMADRH = 0x80;
+    NVMADRH = 0x00;
     NVMADRL = address;
     NVMDATL = data;
 

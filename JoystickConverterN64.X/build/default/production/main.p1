@@ -107,8 +107,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 "15 ./Nvm.h
 [; ;./Nvm.h: 15:     void eepromWrite(unsigned char address, char data);
 [v _eepromWrite `(v ~T0 @X0 0 ef2`uc`uc ]
+[v F202 `(v ~T0 @X0 1 tf1`ul ]
+"20 C:\Program Files\Microchip\xc8\v2.45\pic\include\builtins.h
+[v __delay `JF202 ~T0 @X0 0 e ]
+[p i __delay ]
 [p mainexit ]
-"14
+"14 ./Nvm.h
 [; ;./Nvm.h: 14:     char eepromRead(unsigned char address);
 [v _eepromRead `(uc ~T0 @X0 0 ef1`uc ]
 "647 C:\Program Files\Microchip\xc8\v2.45\pic\include\proc\pic16f15324.h
@@ -1383,206 +1387,218 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;main.c: 108:         while(RC1 == 1 || RC0 == 1) {
 [e $ || == -> _RC1 `i -> 1 `i == -> _RC0 `i -> 1 `i 890  ]
 [e :U 891 ]
-"122
-[; ;main.c: 122:         eepromWrite(0x00, SX_MIN);
+"129
+[; ;main.c: 129:         eepromWrite(0x00, SX_MIN);
 [e ( _eepromWrite (2 , -> -> 0 `i `uc -> _SX_MIN `uc ]
-"123
-[; ;main.c: 123:         eepromWrite(0x01, SX_MAX);
+"130
+[; ;main.c: 130:         _delay((unsigned long)((5)*(32000000/4000.0)));
+[e ( __delay (1 -> * -> -> 5 `i `d / -> -> 32000000 `l `d .4000.0 `ul ]
+"131
+[; ;main.c: 131:         eepromWrite(0x01, SX_MAX);
 [e ( _eepromWrite (2 , -> -> 1 `i `uc -> _SX_MAX `uc ]
-"124
-[; ;main.c: 124:         eepromWrite(0x02, SY_MIN);
+"132
+[; ;main.c: 132:         _delay((unsigned long)((5)*(32000000/4000.0)));
+[e ( __delay (1 -> * -> -> 5 `i `d / -> -> 32000000 `l `d .4000.0 `ul ]
+"133
+[; ;main.c: 133:         eepromWrite(0x02, SY_MIN);
 [e ( _eepromWrite (2 , -> -> 2 `i `uc -> _SY_MIN `uc ]
-"125
-[; ;main.c: 125:         eepromWrite(0x03, SY_MAX);
+"134
+[; ;main.c: 134:         _delay((unsigned long)((5)*(32000000/4000.0)));
+[e ( __delay (1 -> * -> -> 5 `i `d / -> -> 32000000 `l `d .4000.0 `ul ]
+"135
+[; ;main.c: 135:         eepromWrite(0x03, SY_MAX);
 [e ( _eepromWrite (2 , -> -> 3 `i `uc -> _SY_MAX `uc ]
-"126
-[; ;main.c: 126:     }
+"136
+[; ;main.c: 136:         _delay((unsigned long)((5)*(32000000/4000.0)));
+[e ( __delay (1 -> * -> -> 5 `i `d / -> -> 32000000 `l `d .4000.0 `ul ]
+"137
+[; ;main.c: 137:     }
 }
 [e :U 885 ]
-"127
-[; ;main.c: 127: }
+"138
+[; ;main.c: 138: }
 [e :UE 884 ]
 }
 [v $root$_main `(v ~T0 @X0 0 e ]
-"129
-[; ;main.c: 129: void main() {
+"140
+[; ;main.c: 140: void main() {
 [v _main `(v ~T0 @X0 1 ef ]
 {
 [e :U _main ]
 [f ]
-"131
-[; ;main.c: 131:  PIC_SETUP();
-[e ( _PIC_SETUP ..  ]
-"133
-[; ;main.c: 133:     joystick_calibration();
-[e ( _joystick_calibration ..  ]
-"136
-[; ;main.c: 136:     SX_MIN = eepromRead(0x00);
-[e = _SX_MIN -> ( _eepromRead (1 -> -> 0 `i `uc `uc ]
-"137
-[; ;main.c: 137:     SX_MAX = eepromRead(0x01);
-[e = _SX_MAX -> ( _eepromRead (1 -> -> 1 `i `uc `uc ]
-"138
-[; ;main.c: 138:     SY_MIN = eepromRead(0x02);
-[e = _SY_MIN -> ( _eepromRead (1 -> -> 2 `i `uc `uc ]
-"139
-[; ;main.c: 139:     SY_MAX = eepromRead(0x03);
-[e = _SY_MAX -> ( _eepromRead (1 -> -> 3 `i `uc `uc ]
 "142
-[; ;main.c: 142:     get_y();
+[; ;main.c: 142:  PIC_SETUP();
+[e ( _PIC_SETUP ..  ]
+"144
+[; ;main.c: 144:     joystick_calibration();
+[e ( _joystick_calibration ..  ]
+"147
+[; ;main.c: 147:     SX_MIN = eepromRead(0x00);
+[e = _SX_MIN -> ( _eepromRead (1 -> -> 0 `i `uc `uc ]
+"148
+[; ;main.c: 148:     SX_MAX = eepromRead(0x01);
+[e = _SX_MAX -> ( _eepromRead (1 -> -> 1 `i `uc `uc ]
+"149
+[; ;main.c: 149:     SY_MIN = eepromRead(0x02);
+[e = _SY_MIN -> ( _eepromRead (1 -> -> 2 `i `uc `uc ]
+"150
+[; ;main.c: 150:     SY_MAX = eepromRead(0x03);
+[e = _SY_MAX -> ( _eepromRead (1 -> -> 3 `i `uc `uc ]
+"153
+[; ;main.c: 153:     get_y();
 [e ( _get_y ..  ]
-"143
-[; ;main.c: 143:     get_x();
+"154
+[; ;main.c: 154:     get_x();
 [e ( _get_x ..  ]
-"145
-[; ;main.c: 145:     int16_t x_prev = x;
+"156
+[; ;main.c: 156:     int16_t x_prev = x;
 [v _x_prev `s ~T0 @X0 1 a ]
 [e = _x_prev _x ]
-"146
-[; ;main.c: 146:     int16_t y_prev = y;
+"157
+[; ;main.c: 157:     int16_t y_prev = y;
 [v _y_prev `s ~T0 @X0 1 a ]
 [e = _y_prev _y ]
-"149
-[; ;main.c: 149:  int16_t x_steps = 0;
+"160
+[; ;main.c: 160:  int16_t x_steps = 0;
 [v _x_steps `s ~T0 @X0 1 a ]
 [e = _x_steps -> -> 0 `i `s ]
-"150
-[; ;main.c: 150:  int16_t y_steps = 0;
+"161
+[; ;main.c: 161:  int16_t y_steps = 0;
 [v _y_steps `s ~T0 @X0 1 a ]
 [e = _y_steps -> -> 0 `i `s ]
-"153
-[; ;main.c: 153:  uint8_t x_out = 0;
+"164
+[; ;main.c: 164:  uint8_t x_out = 0;
 [v _x_out `uc ~T0 @X0 1 a ]
 [e = _x_out -> -> 0 `i `uc ]
-"154
-[; ;main.c: 154:  uint8_t y_out = 0;
+"165
+[; ;main.c: 165:  uint8_t y_out = 0;
 [v _y_out `uc ~T0 @X0 1 a ]
 [e = _y_out -> -> 0 `i `uc ]
-"156
-[; ;main.c: 156:     LATAbits.LATA5 = y_out;
+"167
+[; ;main.c: 167:     LATAbits.LATA5 = y_out;
 [e = . . _LATAbits 0 5 _y_out ]
-"157
-[; ;main.c: 157:     LATCbits.LATC5 = y_out>>1;
+"168
+[; ;main.c: 168:     LATCbits.LATC5 = y_out>>1;
 [e = . . _LATCbits 0 5 -> >> -> _y_out `i -> 1 `i `uc ]
-"158
-[; ;main.c: 158:     LATCbits.LATC2 = x_out;
+"169
+[; ;main.c: 169:     LATCbits.LATC2 = x_out;
 [e = . . _LATCbits 0 2 _x_out ]
-"159
-[; ;main.c: 159:     LATCbits.LATC3 = x_out>>1;
+"170
+[; ;main.c: 170:     LATCbits.LATC3 = x_out>>1;
 [e = . . _LATCbits 0 3 -> >> -> _x_out `i -> 1 `i `uc ]
-"161
-[; ;main.c: 161:  while(1) {
+"172
+[; ;main.c: 172:  while(1) {
 [e :U 898 ]
 {
-"162
-[; ;main.c: 162:         __asm("clrwdt");
+"173
+[; ;main.c: 173:         __asm("clrwdt");
 [; <" clrwdt ;# ">
-"165
-[; ;main.c: 165:         get_y();
+"176
+[; ;main.c: 176:         get_y();
 [e ( _get_y ..  ]
-"166
-[; ;main.c: 166:         get_x();
+"177
+[; ;main.c: 177:         get_x();
 [e ( _get_x ..  ]
-"168
-[; ;main.c: 168:   x_steps = (int16_t) x - x_prev;
+"179
+[; ;main.c: 179:   x_steps = (int16_t) x - x_prev;
 [e = _x_steps -> - -> _x `i -> _x_prev `i `s ]
-"169
-[; ;main.c: 169:   y_steps = (int16_t) y - y_prev;
+"180
+[; ;main.c: 180:   y_steps = (int16_t) y - y_prev;
 [e = _y_steps -> - -> _y `i -> _y_prev `i `s ]
-"171
-[; ;main.c: 171:   x_prev = x;
+"182
+[; ;main.c: 182:   x_prev = x;
 [e = _x_prev _x ]
-"172
-[; ;main.c: 172:   y_prev = y;
+"183
+[; ;main.c: 183:   y_prev = y;
 [e = _y_prev _y ]
-"174
-[; ;main.c: 174:   while((x_steps != 0) || (y_steps != 0)) {
+"185
+[; ;main.c: 185:   while((x_steps != 0) || (y_steps != 0)) {
 [e $U 900  ]
 [e :U 901 ]
 {
-"175
-[; ;main.c: 175:    if(x_steps > 0) {
+"186
+[; ;main.c: 186:    if(x_steps > 0) {
 [e $ ! > -> _x_steps `i -> 0 `i 903  ]
 {
-"176
-[; ;main.c: 176:     x_out = rotate_right[x_out];
+"187
+[; ;main.c: 187:     x_out = rotate_right[x_out];
 [e = _x_out *U + &U _rotate_right * -> _x_out `ux -> -> # *U &U _rotate_right `ui `ux ]
-"177
-[; ;main.c: 177:     x_steps--;
+"188
+[; ;main.c: 188:     x_steps--;
 [e -- _x_steps -> -> 1 `i `s ]
-"178
-[; ;main.c: 178:    } else if(x_steps < 0) {
+"189
+[; ;main.c: 189:    } else if(x_steps < 0) {
 }
 [e $U 904  ]
 [e :U 903 ]
 [e $ ! < -> _x_steps `i -> 0 `i 905  ]
 {
-"179
-[; ;main.c: 179:     x_out = rotate_left[x_out];
+"190
+[; ;main.c: 190:     x_out = rotate_left[x_out];
 [e = _x_out *U + &U _rotate_left * -> _x_out `ux -> -> # *U &U _rotate_left `ui `ux ]
-"180
-[; ;main.c: 180:     x_steps++;
+"191
+[; ;main.c: 191:     x_steps++;
 [e ++ _x_steps -> -> 1 `i `s ]
-"181
-[; ;main.c: 181:    }
+"192
+[; ;main.c: 192:    }
 }
 [e :U 905 ]
 [e :U 904 ]
-"183
-[; ;main.c: 183:    if(y_steps > 0) {
+"194
+[; ;main.c: 194:    if(y_steps > 0) {
 [e $ ! > -> _y_steps `i -> 0 `i 906  ]
 {
-"184
-[; ;main.c: 184:     y_out = rotate_right[y_out];
+"195
+[; ;main.c: 195:     y_out = rotate_right[y_out];
 [e = _y_out *U + &U _rotate_right * -> _y_out `ux -> -> # *U &U _rotate_right `ui `ux ]
-"185
-[; ;main.c: 185:     y_steps--;
+"196
+[; ;main.c: 196:     y_steps--;
 [e -- _y_steps -> -> 1 `i `s ]
-"186
-[; ;main.c: 186:    } else if(y_steps < 0) {
+"197
+[; ;main.c: 197:    } else if(y_steps < 0) {
 }
 [e $U 907  ]
 [e :U 906 ]
 [e $ ! < -> _y_steps `i -> 0 `i 908  ]
 {
-"187
-[; ;main.c: 187:     y_out = rotate_left[y_out];
+"198
+[; ;main.c: 198:     y_out = rotate_left[y_out];
 [e = _y_out *U + &U _rotate_left * -> _y_out `ux -> -> # *U &U _rotate_left `ui `ux ]
-"188
-[; ;main.c: 188:     y_steps++;
+"199
+[; ;main.c: 199:     y_steps++;
 [e ++ _y_steps -> -> 1 `i `s ]
-"189
-[; ;main.c: 189:    }
+"200
+[; ;main.c: 200:    }
 }
 [e :U 908 ]
 [e :U 907 ]
-"192
-[; ;main.c: 192:             LATAbits.LATA5 = y_out;
+"203
+[; ;main.c: 203:             LATAbits.LATA5 = y_out;
 [e = . . _LATAbits 0 5 _y_out ]
-"193
-[; ;main.c: 193:             LATCbits.LATC5 = y_out>>1;
+"204
+[; ;main.c: 204:             LATCbits.LATC5 = y_out>>1;
 [e = . . _LATCbits 0 5 -> >> -> _y_out `i -> 1 `i `uc ]
-"195
-[; ;main.c: 195:             LATCbits.LATC2 = x_out;
+"206
+[; ;main.c: 206:             LATCbits.LATC2 = x_out;
 [e = . . _LATCbits 0 2 _x_out ]
-"196
-[; ;main.c: 196:             LATCbits.LATC3 = x_out>>1;
+"207
+[; ;main.c: 207:             LATCbits.LATC3 = x_out>>1;
 [e = . . _LATCbits 0 3 -> >> -> _x_out `i -> 1 `i `uc ]
-"197
-[; ;main.c: 197:   }
+"208
+[; ;main.c: 208:   }
 }
 [e :U 900 ]
-"174
-[; ;main.c: 174:   while((x_steps != 0) || (y_steps != 0)) {
+"185
+[; ;main.c: 185:   while((x_steps != 0) || (y_steps != 0)) {
 [e $ || != -> _x_steps `i -> 0 `i != -> _y_steps `i -> 0 `i 901  ]
 [e :U 902 ]
-"198
-[; ;main.c: 198:  }
+"209
+[; ;main.c: 209:  }
 }
 [e :U 897 ]
 [e $U 898  ]
 [e :U 899 ]
-"199
-[; ;main.c: 199: }
+"210
+[; ;main.c: 210: }
 [e :UE 896 ]
 }
